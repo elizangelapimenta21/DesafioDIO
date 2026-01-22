@@ -1,0 +1,46 @@
+python
+
+
+import json
+import random  # Para gerar dados fictícios variados
+
+# Simulação de IA: Função que gera uma mensagem personalizada
+# Se você tiver uma chave da OpenAI, substitua por uma chamada real à API.
+def gerar_mensagem_ia(nome, conta, cartao):
+    # Versão simulada (sem API externa)
+    mensagens = [
+        f"Olá {nome}, sua conta {conta} está com saldo positivo! Que tal investir em um fundo de renda fixa?",
+        f"Ei {nome}, seu cartão {cartao} tem limite disponível. Aproveite para fazer compras online com cashback!",
+        f"Boas notícias, {nome}! Conta {conta} elegível para empréstimo pessoal com taxas baixas. Vamos conversar?"
+    ]
+    return random.choice(mensagens)  # Escolhe uma mensagem aleatória para simular variação
+
+# Se quiser usar OpenAI real (descomente e adicione sua chave):
+# import openai
+# openai.api_key = 'SUA_CHAVE_AQUI'
+# def gerar_mensagem_ia(nome, conta, cartao):
+#     prompt = f"Gere uma mensagem personalizada para o usuário {nome} com conta {conta} e cartão {cartao}, sugerindo benefícios bancários."
+#     response = openai.Completion.create(engine="text-davinci-003", prompt=prompt, max_tokens=100)
+#     return response.choices[0].text.strip()
+
+# Etapa 1: EXTRAÇÃO - Criar lista de usuários fictícios
+usuarios = [
+    {"nome": "João Silva", "conta": "12345-6", "cartao": "**** **** **** 1111"},
+    {"nome": "Maria Oliveira", "conta": "67890-1", "cartao": "**** **** **** 2222"},
+    {"nome": "Carlos Santos", "conta": "54321-9", "cartao": "**** **** **** 3333"}
+]
+
+# Etapa 2: TRANSFORMAÇÃO - Gerar mensagens personalizadas para cada usuário
+mensagens_geradas = []
+for usuario in usuarios:
+    mensagem = gerar_mensagem_ia(usuario["nome"], usuario["conta"], usuario["cartao"])
+    mensagens_geradas.append({
+        "usuario": usuario,
+        "mensagem": mensagem
+    })
+
+# Etapa 3: CARREGAMENTO - Salvar em um arquivo JSON
+with open("mensagens_usuarios.json", "w", encoding="utf-8") as arquivo:
+    json.dump(mensagens_geradas, arquivo, indent=4, ensure_ascii=False)
+
+print("ETL concluído! Dados salvos em 'mensagens_usuarios.json'.")
